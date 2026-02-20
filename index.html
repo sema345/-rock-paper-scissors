@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>TAŞ KAĞIT MAKAS</title>
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            
+            
+            <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+       
+    
+        <button onclick="
+           playGame('tas');
+
+
+
+
+
+            " >
+            <img src="tas.jpg"></img></button>
+            <button onclick="
+            playGame('kagit');
+
+            
+
+
+
+">
+            <img src="kagit.jpg"></img>
+        
+            </button>
+            <button onclick="
+            playGame('makas');
+            "><img src="makas.jpg" width="445px"></img></button>
+            <button onclick="
+            score.wins= 0,
+            score.losses = 0,
+            score.ties=0;"
+            ><img src="reset.jpg"
+            width="100px"
+            align="middle"
+            ></button>
+
+    <script >
+
+        const score = {
+            wins: 0,
+            losses : 0,
+            ties : 0
+         };
+  
+         console.log(localStorage.getItem('message'));
+
+        
+        
+function playGame(playerMove){
+let sonuc=''
+        const computerMove = pickComputerMove();
+
+
+            if(playerMove==='makas'){
+
+
+
+                 if(computerMove ==='tas'){
+                         sonuc = 'bilgisayar kazandi'
+                }else if(computerMove === 'kagit'){
+                         sonuc = 'kullanici kazandi'
+                }else if(computerMove === 'makas'){
+                         sonuc = 'berabere'
+                        }
+
+                    }
+
+            else if(playerMove==='kagit'){
+
+                if(computerMove =='tas'){
+                sonuc = 'kullanici kazandi'
+            }else if(computerMove == 'kagit'){
+                sonuc = 'berabere'
+            }else if(computerMove == 'makas'){
+                sonuc = 'bilgisayar kazandi'
+            
+                
+            }
+        }
+
+
+
+
+            else if(playerMove==='tas'){
+
+                if(computerMove =='tas'){
+                sonuc = 'berabere'
+            }else if(computerMove == 'kagit'){
+                sonuc = 'bilgisayar kazandi'
+            }else if(computerMove == 'makas'){
+                sonuc = 'kullanici kazandi'
+            }
+        }
+            alert(`sen ${playerMove} seçtin. bilgisayar ${computerMove} seçti. sonuç:  ${sonuc}
+            wins:${score.wins},losses:${score.losses},ties:${score.ties}
+            `)
+
+
+            if(sonuc==='berabere'){
+                            score.ties++;
+                        }
+                        else if(sonuc==='bilgisayar kazandi'){
+                            score.losses++;
+                        }
+                        else if(sonuc==='kullanici kazandi'){
+                            score.wins++;
+
+                        }
+            
+        
+        
+                function pickComputerMove(){
+                const randomNumber = Math.random();
+                let computerMove=''
+                        if(randomNumber >=0 && randomNumber<1/3){
+                            computerMove = 'tas';
+                            
+                        }else if(randomNumber >=1/3 && randomNumber<2/3){
+                        computerMove = 'kagit';
+                        
+                        }else if(randomNumber >=2/3){
+                            computerMove = 'makas';
+                        }
+                        
+                        
+                        
+                        console.log('bilgisayar: ' + computerMove)
+                        return computerMove;
+
+
+                        
+                    }
+    
+        }</script>
+        </html>
